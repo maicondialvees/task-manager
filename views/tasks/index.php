@@ -20,6 +20,7 @@
             --accent-hover: #4f46e5;
             --success: #10b981;
             --warning: #f59e0b;
+            --danger: #ef4444;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,7 +42,7 @@
             max-width: 800px;
             display: flex;
             flex-direction: column;
-            gap: 25px; /* Reduzi um pouco para ficar mais compacto */
+            gap: 25px;
         }
 
         header { text-align: center; margin-bottom: 0px; }
@@ -257,6 +258,7 @@
         
         .btn-action.complete:hover { background-color: var(--success); color: white; border-color: var(--success); }
         .btn-action.archive:hover { background-color: var(--warning); color: white; border-color: var(--warning); }
+        .btn-action.delete:hover { background-color: var(--danger); color: white; border-color: var(--danger); }
 
         .empty-state { text-align: center; padding: 40px 20px; color: var(--text-secondary); }
     </style>
@@ -360,10 +362,17 @@
                             
                             <div class="actions">
                                 <?php if ($task->status !== 'completed'): ?>
+                                    <!-- Botão de Concluir -->
                                     <a href="?complete=<?= $task->id ?>" class="btn-action complete" title="Marcar como concluída">
                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
                                     </a>
+                                    
+                                    <!-- NOVO: Botão de Excluir (para cancelar) -->
+                                    <a href="?delete=<?= $task->id ?>" class="btn-action delete" title="Excluir Tarefa" onclick="return confirm('Tem certeza que deseja excluir esta tarefa? Se for diária, as proximas nao serao geradas.');">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                                    </a>
                                 <?php else: ?>
+                                    <!-- Botão de Arquivar (se já estiver concluída) -->
                                     <a href="?archive=<?= $task->id ?>" class="btn-action archive" title="Arquivar tarefa">
                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>
                                     </a>

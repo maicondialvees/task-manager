@@ -50,7 +50,9 @@ if (isset($_GET['restore'])) {
 // 5. Processa a ação de excluir tarefa permanentemente
 if (isset($_GET['delete'])) {
     $repo->delete((int)$_GET['delete']);
-    header('Location: index.php?view=archived');
+    // NOVO: Verifica de onde veio para voltar para a tela certa
+    $redirect = isset($_GET['view']) && $_GET['view'] === 'archived' ? 'index.php?view=archived' : 'index.php';
+    header('Location: ' . $redirect);
     exit;
 }
 
